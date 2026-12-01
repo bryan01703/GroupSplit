@@ -27,7 +27,7 @@ const Add = ({ navigation, route }) => {
         };
         items.push(newItem);
         await saveData(JSON.stringify(items));
-        writeIcsFile(newItem);
+        await writeIcsFile(newItem);
         navigation.navigate('Home');
     };
 

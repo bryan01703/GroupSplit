@@ -45,13 +45,13 @@ const buildIcs = (item) => {
 
 const getFile = (item) => new File(Paths.document, 'groupsplit-' + item.id + '.ics');
 
-const writeIcsFile = (item) => {
+const writeIcsFile = async (item) => {
     try {
         const file = getFile(item);
         if (!file.exists) {
             file.create();
         }
-        file.write(buildIcs(item));
+        await file.write(buildIcs(item));
         return file;
     } catch (error) {
         console.log('ICS write failed', error);
@@ -71,7 +71,7 @@ const deleteIcsFile = (item) => {
 };
 
 const shareIcsFile = async (item) => {
-    const file = writeIcsFile(item);
+    const file = await writeIcsFile(item);
     if (file === null) {
         return false;
     }

@@ -22,7 +22,7 @@ const Edit = ({ navigation, route }) => {
             return i;
         });
         await saveData(JSON.stringify(updated));
-        writeIcsFile({ ...item, ...values });
+        await writeIcsFile({ ...item, ...values });
         navigation.navigate('Home');
     };
 
