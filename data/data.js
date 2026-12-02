@@ -1,30 +1,16 @@
-const startData = {
-    members: ['Bryan', 'Alex', 'Sam'],
-    sections: [
-        {
-            title: 'One-off',
-            bgcolor: 'skyblue',
-            data: [
-                { key: 'o1', name: 'Hotel', amount: 240, paidBy: 'Bryan', exclude: '' },
-                { key: 'o2', name: 'Dinner', amount: 90, paidBy: 'Alex', exclude: 'Sam' },
-            ],
-        },
-        {
-            title: 'Monthly',
-            bgcolor: 'khaki',
-            data: [
-                {
-                    key: 'm1',
-                    name: 'Netflix',
-                    amount: 18,
-                    paidBy: 'Bryan',
-                    exclude: '',
-                    billingDay: 15,
-                    paid: { Bryan: true, Alex: false, Sam: false },
-                },
-            ],
-        },
-    ],
+const TYPES = ['Trip', 'Subscription', 'Meal', 'Other'];
+
+const TYPE_COLORS = {
+    Trip: 'skyblue',
+    Subscription: 'khaki',
+    Meal: 'lightgreen',
+    Other: 'lightgray',
 };
 
-export { startData };
+const startData = [
+    { id: '1', name: 'Hotel share', date: '2026-11-20', amount: 80, type: 'Trip', recoverBy: '2026-12-10', recovered: false },
+    { id: '2', name: 'Netflix', date: '2026-11-15', amount: 6, type: 'Subscription', recoverBy: '2026-11-28', recovered: false },
+    { id: '3', name: 'Dinner', date: '2026-11-25', amount: 25.5, type: 'Meal', recoverBy: '2026-12-01', recovered: true },
+];
+
+export { TYPES, TYPE_COLORS, startData };
