@@ -3,7 +3,6 @@ import { View, Text, Button, StyleSheet } from 'react-native';
 import TransactionForm from '../components/TransactionForm';
 import { saveData } from '../utils/storage';
 import { todayString } from '../utils/helpers';
-import { writeIcsFile } from '../utils/calendar';
 
 const styles = StyleSheet.create({
     screen: { flex: 1, paddingTop: 60, paddingHorizontal: 16 },
@@ -27,7 +26,6 @@ const Add = ({ navigation, route }) => {
         };
         items.push(newItem);
         await saveData(JSON.stringify(items));
-        await writeIcsFile(newItem);
         navigation.navigate('Home');
     };
 

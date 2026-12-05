@@ -43,47 +43,25 @@ const buildIcs = (item) => {
     return lines.join('\r\n');
 };
 
-const getFile = (item) => new File(Paths.document, 'groupsplit-' + item.id + '.ics');
-
-const writeIcsFile = async (item) => {
+const shareIcsFile = async (item) => {
     try {
-        const file = getFile(item);
+        const file = new File(Paths.cache, 'groupsplit-' + item.id + '.ics');
         if (!file.exists) {
             file.create();
         }
         await file.write(buildIcs(item));
-        return file;
-    } catch (error) {
-        console.log('ICS write failed', error);
-        return null;
-    }
-};
-
-const deleteIcsFile = (item) => {
-    try {
-        const file = getFile(item);
-        if (file.exists) {
-            file.delete();
+        if (!(await Sharing.isAvailableAsync())) {
+            return false;
         }
+        await Sharing.shareAsync(file.uri, {
+            mimeType: 'text/calendar',
+            UTI: 'com.apple.ical.ics',
+        });
+        return true;
     } catch (error) {
-        console.log('ICS delete failed', error);
+        console.log('ICS share failed', error);
+        return false;
     }
 };
 
-const shareIcsFile = async (item) => {
-    const file = await writeIcsFile(item);
-    if (file === null) {
-        return false;
-    }
-    if (!(await Sharing.isAvailableAsync())) {
-        return false;
-    }
-    await Sharing.shareAsync(file.uri, {
-        mimeType: 'text/calendar',
-        UTI: 'com.apple.ical.ics',
-        dialogTitle: 'Add to calendar',
-    });
-    return true;
-};
-
-export { writeIcsFile, deleteIcsFile, shareIcsFile };
+export { shareIcsFile };

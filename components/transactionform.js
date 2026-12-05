@@ -54,7 +54,12 @@ const TransactionForm = ({ initial, submitLabel, showRecovered, onSubmit }) => {
             <TextInput style={styles.input} value={name} onChangeText={setName} />
 
             <Text style={styles.label}>Amount ($)</Text>
-            <TextInput style={styles.input} value={amountText} onChangeText={setAmountText} />
+            <TextInput
+                style={styles.input}
+                value={amountText}
+                onChangeText={setAmountText}
+                keyboardType="decimal-pad"
+            />
 
             <Text style={styles.label}>Type</Text>
             <View style={styles.pickerBox}>

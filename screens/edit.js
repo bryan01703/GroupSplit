@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Button, Alert, StyleSheet } from 'react-native';
 import TransactionForm from '../components/TransactionForm';
 import { saveData } from '../utils/storage';
-import { writeIcsFile, deleteIcsFile, shareIcsFile } from '../utils/calendar';
+import { shareIcsFile } from '../utils/calendar';
 
 const styles = StyleSheet.create({
     screen: { flex: 1, paddingTop: 60, paddingHorizontal: 16 },
@@ -22,7 +22,6 @@ const Edit = ({ navigation, route }) => {
             return i;
         });
         await saveData(JSON.stringify(updated));
-        await writeIcsFile({ ...item, ...values });
         navigation.navigate('Home');
     };
 
@@ -34,7 +33,6 @@ const Edit = ({ navigation, route }) => {
                 onPress: async () => {
                     const remaining = items.filter(i => i.id !== item.id);
                     await saveData(JSON.stringify(remaining));
-                    deleteIcsFile(item);
                     navigation.navigate('Home');
                 },
             },

@@ -12,17 +12,23 @@ const todayString = () => {
 };
 
 const validateForm = (name, amountText, recoverBy) => {
-    if (name == '') {
+    if (name.trim() == '') {
         return 'Please enter a name.';
     }
-    const amount = parseFloat(amountText);
-    if (isNaN(amount) || amount <= 0) {
+    const amount = Number(amountText);
+    if (amountText.trim() == '' || isNaN(amount) || amount <= 0) {
         return 'Amount must be a number greater than 0.';
     }
     const d = new Date(recoverBy);
-    if (recoverBy.length != 10 || recoverBy[4] != '-' || recoverBy[7] != '-' || isNaN(d.getTime())) {
-        return 'Recover-by date must look like 2026-12-31.';
-    }
+        if (
+            recoverBy.length != 10 ||
+            recoverBy[4] != '-' ||
+            recoverBy[7] != '-' ||
+            isNaN(d.getTime()) ||
+            d.toISOString().slice(0, 10) != recoverBy
+            ) {
+            return 'Recover-by date must look like 2026-12-31.';
+            }
     return '';
 };
 
